@@ -1,7 +1,7 @@
 ---
 description: "What slowed the first steel-thread planning and grooming pass, what changed, and what to measure next."
 created: 2026-12-08T17:00:13-06:00
-modified: 2026-12-09T05:40:06-06:00
+modified: 2026-12-09T06:17:08-06:00
 type: reference
 held-on: 2026-12-08
 scope: Steel-thread planning and grooming
@@ -111,7 +111,7 @@ Questions that a record already answered were not a big source: about 5 to 10 pe
 
 Pull request #11 already merged the contract-first workflow, earlier splits, shared answers, reviewer question categories and restricted fresh review. Pull request #9 corrected the shared instructions. Pull request #4 resolved the sign-in copy mismatch. The older records now point to the scaffolded Worker, storage and authentication paths.
 
-The retrospective and architecture decisions now live in the Narrowleaf vault. Planning opens the decision index before drafting. Grooming records the decision numbers and revision timestamps independently of the repository commit, so pickup can still detect changes. Reviewers get the relevant decision text in their context packet when they lack vault access. The repository's shared project contract still records the names and pinned library behavior that issues build against.
+The retrospective lives in the vault. [Architecture decisions](https://github.com/stevekinney/narrowleaf/tree/main/documentation/decisions) and the readiness workflow live in the code repository. Grooming records the source commit and relevant decision paths, so pickup can check for changes from that commit. The vault keeps historical decision copies for existing links.
 
 ## Running this again
 

@@ -1,7 +1,7 @@
 ---
-description: "Copy this format when writing a Narrowleaf architecture decision."
+description: "Archived format from the proposed vault decision workflow."
 created: 2026-12-08T12:27:01-06:00
-modified: 2026-12-09T05:37:40-06:00
+modified: 2026-12-09T06:17:08-06:00
 type: reference
 id: "NNNN"
 status: proposed
@@ -11,6 +11,8 @@ superceded-by: []
 ---
 
 # The decision, stated as a sentence
+
+This template is archived. Use the [decision template in the code repository](https://github.com/stevekinney/narrowleaf/blob/main/documentation/decisions/template.md) for new records.
 
 ## Choice
 

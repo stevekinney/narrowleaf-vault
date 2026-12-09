@@ -1,7 +1,7 @@
 ---
 description: How agents write, file and find notes in this vault.
 created: 2026-12-08T13:47:09-06:00
-modified: 2026-12-09T05:42:48-06:00
+modified: 2026-12-09T06:17:08-06:00
 type: reference
 ---
 
@@ -9,8 +9,8 @@ type: reference
 
 Notes for the Narrowleaf project. The full rules are the `obsidian-vault` skill in the Narrowleaf repository, at `.agents/skills/obsidian-vault/SKILL.md`. Read it before changing anything here. In short:
 
-- Every Markdown file opens with `description`, `created`, `modified` and `type`. Numbered decisions also carry the properties in [[Decision record format]]. Timestamps are local date-times with an offset. Bump `modified` on every change.
-- Use the root `Decisions.base` and `Retrospectives.base` for those folders. The skill’s `build-index.sh` generates the Markdown indexes for other folders.
+- Every Markdown file opens with `description`, `created`, `modified` and `type`. Archived decision copies retain their original metadata. Timestamps are local date-times with an offset. Bump `modified` on every change.
+- Use `Decisions.base` to browse archived copies and `Retrospectives.base` to browse retrospectives. The skill’s `build-index.sh` generates the Markdown indexes for other folders.
 - Move, rename and delete only through the Obsidian CLI (`obsidian help <command>` first). This overrides the `git mv` note in `~/Vaults/CLAUDE.md`: never `mv`, `rm` or `git mv` here.
-- Architecture decisions go in `Decisions/` and retrospectives in `Retrospectives/`. File unpolished plans and early ideas in `Grand Plans/`. File other project notes by subject, with `Reference/` as the fallback.
+- Write and update architecture decisions in the [Narrowleaf code repository](https://github.com/stevekinney/narrowleaf/tree/main/documentation/decisions). Keep working notes in the vault and retrospectives in `Retrospectives/`. File unpolished plans and early ideas in `Grand Plans/`. File other project notes by subject, with `Reference/` as the fallback.
 - No tags, inline or in frontmatter. Link with bare `[[Note Title]]`; qualify folder indexes by path.
