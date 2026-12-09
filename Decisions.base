@@ -1,0 +1,71 @@
+filters:
+  and:
+    - file.inFolder("Decisions")
+    - file.ext == "md"
+    - 'note.id && note.id != "NNNN"'
+properties:
+  file.name:
+    displayName: Decision
+  note.id:
+    displayName: ID
+  note.status:
+    displayName: Status
+  note.decided-on:
+    displayName: Decided on
+  note.supercedes:
+    displayName: Supercedes
+  note.superceded-by:
+    displayName: Superceded by
+views:
+  - type: table
+    name: Accepted
+    filters:
+      and:
+        - note.status == "accepted"
+    order:
+      - note.id
+      - file.name
+      - note.decided-on
+      - note.supercedes
+    sort:
+      - property: note.id
+        direction: ASC
+  - type: table
+    name: Proposals
+    filters:
+      and:
+        - note.status == "proposed"
+    order:
+      - note.id
+      - file.name
+      - note.supercedes
+    sort:
+      - property: note.id
+        direction: ASC
+  - type: table
+    name: History
+    filters:
+      or:
+        - note.status == "superseded"
+        - note.status == "rejected"
+    order:
+      - note.id
+      - file.name
+      - note.status
+      - note.decided-on
+      - note.superceded-by
+    sort:
+      - property: note.id
+        direction: ASC
+  - type: table
+    name: All decisions
+    order:
+      - note.id
+      - file.name
+      - note.status
+      - note.decided-on
+      - note.supercedes
+      - note.superceded-by
+    sort:
+      - property: note.id
+        direction: ASC

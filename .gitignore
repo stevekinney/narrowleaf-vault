@@ -1,0 +1,6 @@
+# Obsidian settings, plugin data, and local workspace state
+.obsidian/
+.trash/
+
+# macOS metadata
+.DS_Store

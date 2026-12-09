@@ -1,0 +1,31 @@
+filters:
+  and:
+    - file.inFolder("Retrospectives")
+    - file.ext == "md"
+    - 'note["held-on"]'
+properties:
+  file.name:
+    displayName: Retrospective
+  note.held-on:
+    displayName: Held on
+  note.scope:
+    displayName: Scope
+  note.decisions:
+    displayName: Decisions
+  note.follow-ups:
+    displayName: Follow-ups
+  note.review-on:
+    displayName: Review on
+views:
+  - type: table
+    name: All retrospectives
+    order:
+      - note.held-on
+      - file.name
+      - note.scope
+      - note.decisions
+      - note.follow-ups
+      - note.review-on
+    sort:
+      - property: note.held-on
+        direction: DESC
