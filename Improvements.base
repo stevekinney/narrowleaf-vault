@@ -1,0 +1,117 @@
+filters:
+  and:
+    - file.inFolder("Improvements")
+    - file.ext == "md"
+    - note.status
+formulas:
+  impact-rank: 'if(note.impact == "high", 1, if(note.impact == "medium", 2, 3))'
+properties:
+  file.name:
+    displayName: Improvement
+  note.status:
+    displayName: Status
+  note.category:
+    displayName: Category
+  note.area:
+    displayName: Area
+  note.impact:
+    displayName: Impact
+  note.intentional:
+    displayName: Intentional
+  note.occurrences:
+    displayName: Occurrences
+  note.first-seen:
+    displayName: First seen
+  note.last-seen:
+    displayName: Last seen
+  note.follow-ups:
+    displayName: Follow-ups
+  note.resolved-on:
+    displayName: Resolved on
+  formula.impact-rank:
+    displayName: Impact rank
+views:
+  - type: table
+    name: Open
+    filters:
+      and:
+        - note.status != "resolved"
+        - '!note.intentional'
+    order:
+      - file.name
+      - impact
+      - category
+      - area
+      - occurrences
+      - last-seen
+      - status
+    sort:
+      - property: formula.impact-rank
+        direction: ASC
+      - property: last-seen
+        direction: DESC
+  - type: table
+    name: Flakes
+    filters:
+      and:
+        - note.category == "flake"
+        - note.status != "resolved"
+        - '!note.intentional'
+    order:
+      - file.name
+      - occurrences
+      - last-seen
+      - area
+      - impact
+      - status
+    sort:
+      - property: occurrences
+        direction: DESC
+  - type: table
+    name: By area
+    filters:
+      and:
+        - note.status != "resolved"
+        - '!note.intentional'
+    groupBy:
+      property: area
+      direction: ASC
+    order:
+      - file.name
+      - impact
+      - category
+      - occurrences
+      - last-seen
+    sort:
+      - property: formula.impact-rank
+        direction: ASC
+  - type: table
+    name: Intentional
+    filters:
+      and:
+        - note.intentional
+    order:
+      - file.name
+      - category
+      - area
+      - impact
+      - occurrences
+      - last-seen
+    sort:
+      - property: last-seen
+        direction: DESC
+  - type: table
+    name: Resolved
+    filters:
+      and:
+        - note.status == "resolved"
+    order:
+      - file.name
+      - category
+      - area
+      - first-seen
+      - resolved-on
+      - follow-ups
+    sort:
+      - property: resolved-on
+        direction: DESC
