@@ -1,5 +1,6 @@
-# Obsidian settings, plugin data, and local workspace state
-.obsidian/
+# Share vault-wide attachment settings and ignore other Obsidian state.
+/.obsidian/*
+!/.obsidian/app.json
 .trash/
 
 # macOS metadata
