@@ -1,7 +1,7 @@
 ---
-description: Research on fast project-branch integration, owner-reviewed releases, and the GitHub, Linear, and agent changes Narrowleaf would need.
+description: Research on fast project-branch integration and owner-reviewed releases, with what Narrowleaf adopted in 0040 and what the first pilot showed.
 created: 2026-12-09T07:14:35-06:00
-modified: 2026-12-09T07:14:35-06:00
+modified: 2026-12-09T21:49:41+00:00
 type: research
 ---
 
@@ -9,7 +9,19 @@ type: research
 
 Could we merge a project's issue pull requests into a project branch with bot review and lightweight CI, then require human review and the full suite for merges to main?
 
-Yes. GitHub can apply different merge requirements by target branch. For Narrowleaf, the proposal is to let agents integrate issue pull requests into a branch such as `project/steel-thread`, then have Steve review and personally merge the pull request into `main`. GitHub can enforce the pull request and CI requirements. The owner handoff depends on the shared agent instructions because Steve and the agents use the same GitHub account. This is research. The workflow has yet to be approved or piloted.
+Yes. GitHub can apply different merge requirements by target branch. For Narrowleaf, the proposal is to let agents integrate issue pull requests into a branch such as `project/steel-thread`, then have Steve review and personally merge the pull request into `main`. GitHub can enforce the pull request and CI requirements. The owner handoff depends on the shared agent instructions because Steve and the agents use the same GitHub account. 
+
+## Update, December 9, 2026
+
+The proposal is adopted. [Decision 0040](https://github.com/stevekinney/narrowleaf/blob/93e746c96049a2ff3ed04caff399c74519a11e94/documentation/decisions/0040-agents-merge-into-project-branches-and-the-owner-merges-main.md) and [the delivery workflow](https://github.com/stevekinney/narrowleaf/blob/93e746c96049a2ff3ed04caff399c74519a11e94/documentation/delivery-workflow.md) record it. The sections below are the original research, kept as written. Where they differ, the repository is current. Differences:
+
+- **Rulesets exist.** GitHub now has two active rulesets, kept in `.github/rulesets/`. `main` and `project/**` each require a pull request and the `checks` status check. `project/**` also blocks force pushes. The earlier "main is unprotected" finding no longer holds. `checks.yml` runs on pull requests into `main` and `project/**`.
+- **No Peanut Gallery merge guard and no bot-review gate.** The agent merges into a project branch only through `scripts/merge-into-project-branch.ts`, which turns on auto-merge. `.claude/settings.json` denies `gh pr merge` and the other merge routes. Codex has no equivalent deny rules. Instead of bot reviews, the `stickler` agent checks each issue's diff against its acceptance criteria before the pull request opens. Fast-path issues skip it.
+- **Owner merges everything into `main`.** Issue pull requests squash. The project pull request uses a merge commit.
+- **Linear.** An issue in a project is Done when it merges into the project branch. Issue comments are a work log, and project status updates mark milestones.
+- **Skills.** `deliver-issue`, `deliver-project`, `review-issue` and `retrospective` carry the workflow.
+
+First pilot: `project/capture-to-focus`. Its pull request #51 into `main` (four commits, 45 files) merged at 21:48 UTC as `93e746c`. The branch needed `main` merged in at least twice: #49 merged, #52 closed unmerged, and #54 was still open after #51 landed. Decision 0040 reopens when a project branch needs `main` merged in more than once, so this trips it.
 
 ## What we verified
 
