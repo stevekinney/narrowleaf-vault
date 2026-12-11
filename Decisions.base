@@ -2,7 +2,7 @@ filters:
   and:
     - file.inFolder("Decisions")
     - file.ext == "md"
-    - 'note.id && note.id != "NNNN"'
+    - note.id && note.id != "NNNN"
 properties:
   file.name:
     displayName: Decision
@@ -23,12 +23,12 @@ views:
       and:
         - note.status == "accepted"
     order:
-      - note.id
+      - id
       - file.name
-      - note.decided-on
-      - note.supercedes
+      - decided-on
+      - supercedes
     sort:
-      - property: note.id
+      - property: id
         direction: ASC
   - type: table
     name: Proposals
@@ -36,11 +36,11 @@ views:
       and:
         - note.status == "proposed"
     order:
-      - note.id
+      - id
       - file.name
-      - note.supercedes
+      - supercedes
     sort:
-      - property: note.id
+      - property: id
         direction: ASC
   - type: table
     name: History
@@ -49,23 +49,23 @@ views:
         - note.status == "superseded"
         - note.status == "rejected"
     order:
-      - note.id
+      - id
       - file.name
-      - note.status
-      - note.decided-on
-      - note.superceded-by
+      - status
+      - decided-on
+      - superceded-by
     sort:
-      - property: note.id
+      - property: id
         direction: ASC
   - type: table
     name: All decisions
     order:
-      - note.id
+      - id
       - file.name
-      - note.status
-      - note.decided-on
-      - note.supercedes
-      - note.superceded-by
+      - status
+      - decided-on
+      - supercedes
+      - superceded-by
     sort:
-      - property: note.id
+      - property: id
         direction: ASC

@@ -2,7 +2,7 @@ filters:
   and:
     - file.inFolder("Retrospectives")
     - file.ext == "md"
-    - 'note["held-on"]'
+    - note["held-on"]
 properties:
   file.name:
     displayName: Retrospective
@@ -20,12 +20,12 @@ views:
   - type: table
     name: All retrospectives
     order:
-      - note.held-on
+      - held-on
       - file.name
-      - note.scope
-      - note.decisions
-      - note.follow-ups
-      - note.review-on
+      - scope
+      - decisions
+      - follow-ups
+      - review-on
     sort:
-      - property: note.held-on
+      - property: held-on
         direction: DESC

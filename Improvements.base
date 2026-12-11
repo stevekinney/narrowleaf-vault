@@ -4,7 +4,7 @@ filters:
     - file.ext == "md"
     - note.status
 formulas:
-  impact-rank: 'if(note.impact == "high", 1, if(note.impact == "medium", 2, 3))'
+  impact-rank: if(note.impact == "high", 1, if(note.impact == "medium", 2, 3))
 properties:
   file.name:
     displayName: Improvement
@@ -36,7 +36,7 @@ views:
     filters:
       and:
         - note.status != "resolved"
-        - '!note.intentional'
+        - "!note.intentional"
     order:
       - file.name
       - impact
@@ -56,7 +56,7 @@ views:
       and:
         - note.category == "flake"
         - note.status != "resolved"
-        - '!note.intentional'
+        - "!note.intentional"
     order:
       - file.name
       - occurrences
@@ -72,7 +72,7 @@ views:
     filters:
       and:
         - note.status != "resolved"
-        - '!note.intentional'
+        - "!note.intentional"
     groupBy:
       property: area
       direction: ASC
