@@ -1,20 +1,19 @@
 ---
 description: "The design leaves room for a remote MCP server that people OAuth into."
 created: 2026-12-08T12:27:01-06:00
-modified: 2026-12-09T05:37:40-06:00
+modified: 2026-12-11T11:38:45-07:00
 type: reference
 id: "0010"
-status: accepted
+status: superseded
 decided-on: 2026-12-08
 supercedes: []
-superceded-by: []
+superceded-by: ["[[0034 Scope and revoke mcp client grants]]"]
 ---
 
 # The design leaves room for a remote MCP server that people OAuth into
 
 ## Choice
 
-The architectural constraints apply now. Implementation comes later.
 
 Later, the same Worker gets wrapped in `OAuthProvider` from `@cloudflare/workers-oauth-provider`. Requests under `/mcp` go to an MCP handler built with the `agents` package; everything else still goes to React Router, which owns `/authorize`. A person adds the server to Claude, signs in with their passkey at `/authorize`, consents to `mcp:read` and `mcp:write`, and `completeAuthorization` stores their user id in the grant. Each MCP call's verified token yields that user id, and the handler gets their `OwnerStore` exactly as middleware does. The handler checks scopes itself; the library advertises them but doesn't enforce them. Grants live in a KV namespace bound as `OAUTH_KV`.
 

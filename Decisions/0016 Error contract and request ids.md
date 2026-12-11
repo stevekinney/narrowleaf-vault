@@ -1,13 +1,13 @@
 ---
 description: "Every route action answers errors the same way, with a request id that matches the logs."
 created: 2026-12-08T12:27:01-06:00
-modified: 2026-12-09T05:37:40-06:00
+modified: 2026-12-11T11:38:45-07:00
 type: reference
 id: "0016"
-status: accepted
+status: superseded
 decided-on: 2026-12-08
 supercedes: []
-superceded-by: []
+superceded-by: ["[[0035 Preserve clarify drafts and structure mcp errors]]"]
 ---
 
 # Every route action answers errors the same way, with a request id that matches the logs

@@ -1,13 +1,13 @@
 ---
 description: "Local development adopts a development user, and authorization still runs."
 created: 2026-12-08T12:27:01-06:00
-modified: 2026-12-09T05:37:40-06:00
+modified: 2026-12-11T11:38:45-07:00
 type: reference
 id: "0007"
-status: accepted
+status: superseded
 decided-on: 2026-12-08
 supercedes: []
-superceded-by: []
+superceded-by: ["[[0042 Adopt the development user on named local hosts]]"]
 ---
 
 # Local development adopts a development user, and authorization still runs

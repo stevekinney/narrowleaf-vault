@@ -1,7 +1,7 @@
 ---
-description: "Architecture decisions live in the Narrowleaf vault and are checked before planning."
+description: "Architecture decisions are recorded in this folder and checked before planning."
 created: 2026-12-08T12:27:01-06:00
-modified: 2026-12-09T05:37:40-06:00
+modified: 2026-12-11T11:38:53-07:00
 type: reference
 id: "0001"
 status: accepted
@@ -10,13 +10,11 @@ supercedes: []
 superceded-by: []
 ---
 
-# Architecture decisions live in the Narrowleaf vault and are checked before planning
-
-- Amended 2026-12-09 to move the decision records into the Narrowleaf vault.
+# Architecture decisions are recorded in this folder and checked before planning
 
 ## Choice
 
-Every architectural choice gets a numbered record in the Narrowleaf vault’s `Decisions/` folder, listed in [[Architecture decision records]]. Anyone planning or scoping work, a person or an agent, reads the index first and checks the plan against the accepted records. A plan that conflicts with one either changes or comes with a new record that supersedes it.
+Every architectural choice gets a numbered record in `documentation/decisions/`, listed in its index. Anyone planning or scoping work, a person or an agent, reads the index first and checks the plan against the accepted records. A plan that conflicts with one either changes or comes with a new record that supersedes it.
 
 ## Why
 

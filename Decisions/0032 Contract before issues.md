@@ -1,7 +1,7 @@
 ---
 description: "A project's shared names are settled in a merged contract before its issues are drafted."
 created: 2026-12-08T17:00:13-06:00
-modified: 2026-12-09T05:37:40-06:00
+modified: 2026-12-11T11:38:45-07:00
 type: reference
 id: "0032"
 status: accepted
@@ -40,7 +40,7 @@ Turned down:
 
 ## Where it applies
 
-The `plan-work`, `groom-backlog` and `check-readiness` skills, the issue template in `documentation/linear-templates.md`, and every project with more than two issues that share names. The steel thread's contract, `documentation/steel-thread-contract.md`, follows it after the contract merged.
+The `plan-work`, `groom-backlog` and `check-readiness` skills, the issue template in `documentation/linear-templates.md`, and every project with more than two issues that share names. The steel thread's contract, `documentation/steel-thread-contract.md`, follows it once the planning branch's version merges.
 
 ## Reopen when
 

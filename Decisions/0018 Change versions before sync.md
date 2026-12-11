@@ -1,13 +1,13 @@
 ---
 description: "Every write bumps a per-person version, so pages notice changes from elsewhere before sync exists."
 created: 2026-12-08T12:27:01-06:00
-modified: 2026-12-09T05:37:40-06:00
+modified: 2026-12-11T11:38:45-07:00
 type: reference
 id: "0018"
-status: accepted
+status: superseded
 decided-on: 2026-12-08
 supercedes: []
-superceded-by: []
+superceded-by: ["[[0036 Refresh the open inbox after remote capture]]"]
 ---
 
 # Every write bumps a per-person version, so pages notice changes from elsewhere before sync exists
